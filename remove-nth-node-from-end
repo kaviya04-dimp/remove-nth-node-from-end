@@ -1,0 +1,28 @@
+class Solution:
+    def removeNthFromEnd(self, train_head: ListNode, n: int) -> ListNode:
+        # Add the helper car at the front
+        helper_car = ListNode(0)
+        helper_car.next = train_head
+
+        # First walk: count the cars
+        train_length = 0
+        counter = train_head
+        while counter:
+            train_length += 1
+            counter = counter.next
+
+        # Guard against invalid n
+        if n <= 0 or n > train_length:
+            return train_head
+
+        # Steps to reach the car before the one to remove
+        steps_to_target = train_length - n
+        walker = helper_car
+        while steps_to_target > 0:
+            walker = walker.next
+            steps_to_target -= 1
+
+        # Remove the target car (safe because of the guard above)
+        walker.next = walker.next.next
+
+        return helper_car.next
